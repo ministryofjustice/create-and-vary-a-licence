@@ -416,11 +416,14 @@ describe('Hmpps Rest Client tests', () => {
       fs.rmSync(tempDir, { recursive: true, force: true })
     })
 
+    // The body matcher makes nock read the whole upload before replying, and times(3) lets superagent's retries
+    // (1 attempt + 2 retries) hit the stub rather than the real network if the first attempt is cut short
     it('Should accept a file upload', async () => {
       nock('http://localhost:8080', {
         reqheaders: { authorization: 'Bearer token-1', header1: 'headerValue1' },
       })
-        .post('/test')
+        .post('/test', () => true)
+        .times(3)
         .reply(200, { success: true })
 
       const result = await restClient.postMultiPart({
@@ -454,7 +457,8 @@ describe('Hmpps Rest Client tests', () => {
       nock('http://localhost:8080', {
         reqheaders: { authorization: 'Bearer token-1', header1: 'headerValue1' },
       })
-        .post('/test')
+        .post('/test', () => true)
+        .times(3)
         .reply(404, { success: false })
 
       await expect(
