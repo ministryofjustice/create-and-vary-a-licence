@@ -95,37 +95,17 @@ body.licence-template-v2 .section-heading__icon-placeholder {
   font-weight: normal;
 }
 
-body.licence-template-v2 .first-probation-meeting-content {
-  width: 500px;
-  max-width: 100%;
-  //line-height: 18px;
-  margin-bottom: 50px;
-}
-
-body.licence-template-v2 .no-appointment-content {
-  width: 500px;
-  max-width: 100%;
-  //line-height: 18px;
-  margin-bottom: 50px;
-}
-
-body.licence-template-v2 .confirmation-content {
-  width: 500px;
-  max-width: 100%;
-  //line-height: 18px;
-  margin-bottom: 50px;
-}
-
+body.licence-template-v2 .first-probation-meeting-content,
+body.licence-template-v2 .no-appointment-content,
+body.licence-template-v2 .confirmation-content,
 body.licence-template-v2 .licence-period-content {
-  width: 500px;
+  width: 575px;
   max-width: 100%;
-  //line-height: 18px;
 }
 
 body.licence-template-v2 .licence-conditions {
-  width: 500px;
+  width: 575px;
   max-width: 100%;
-  //line-height: 18px;
   margin-bottom: 30px;
 }
 
@@ -222,7 +202,6 @@ body.licence-template-v2 .confirmation-divider {
 body.licence-template-v2 .hmpps-info {
   width: 725px;
   max-width: 100%;
-  //line-height: 18px;
   margin-top: 0;
   margin-bottom: 0;
 }
@@ -232,7 +211,7 @@ body.licence-template-v2 .hmpps-info-reference {
   max-width: 100%;
   line-height: 15px;
   margin-top: 20px;
-  margin-bottom: 0;
+  margin-bottom: -30px;
 }
 
 body.licence-template-v2 .hmpps-info-reference td {
@@ -249,7 +228,7 @@ body.licence-template-v2 .hmpps-info-picture td {
 }
 
 .v2_condition {
-  width: 500px;
+  width: 575px;
   break-inside: avoid;
   padding-left: 30px;
   margin: 20px 0 20px 30px;

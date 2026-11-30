@@ -10,7 +10,8 @@
 {% set appointmentDate %}
     {% if licence.appointmentTimeType === 'SPECIFIC_DATE_TIME' %}
     <span id="appointment-time" data-qa="appointment-time">on
-        <span class="bold">{{ licence.appointmentTime | datetimeToDateWithDay }}
+        <span class="bold">{{ licence.appointmentTime | datetimeToDay }}
+            <span style="white-space: nowrap">{{ licence.appointmentTime | datetimeToDate }}</span>
         at
         {{ licence.appointmentTime | datetimeTo12HourTimeCompact }}</span>
     </span>
@@ -144,12 +145,17 @@
     <span>Your licence period</span>
   </div>
 
-  <div id="licence-period-content" class="licence-period-content">
-    <div id="licence-period-details">
-      You are on licence from <span class="bold">{{ licence.licenceStartDate | datetimeToDateWithDay }}</span> until
-      <span class="bold">{{ licence.licenceExpiryDate | datetimeToDateWithDay }} at 11:59pm</span>. This is also called
-      being on probation.
-    </div>
+    <div id="licence-period-content" class="licence-period-content">
+        <div id="licence-period-details">
+            You are on licence from <span class="bold">{{ licence.licenceStartDate | datetimeToDay }}
+            <span style="white-space: nowrap">{{ licence.licenceStartDate | datetimeToDate }}
+            </span> until
+        <span class="bold">{{ licence.licenceExpiryDate | datetimeToDay }}
+            <span style="white-space: nowrap">{{ licence.licenceExpiryDate | datetimeToDate }}</span> at 11:59pm
+        </span>.
+            </span>
+            This is also called being on probation.
+        </div>
 
     <div id="licence-period-additional-info">
       <p>This means you must follow the licence conditions that are written on the next pages.</p>

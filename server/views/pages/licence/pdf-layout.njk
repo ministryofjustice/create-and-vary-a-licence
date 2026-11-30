@@ -9,7 +9,11 @@
   {% block bodystart %}
     <body class="{% if watermark %}watermark {% endif %}{% if licenceTemplateV2Enabled and licence.kind !== 'HDC' and licence.kind !== 'HDC_VARIATION' %}licence-template-v2{% endif %}">
       <div class="moj-icon">
-        <img alt="HMPPS logo" src="{{ licencesUrl }}/assets/images/HMPPS_BLK_AW.jpg" width="156" height="70">
+          {% if licenceTemplateV2Enabled %}
+              <img alt="HMPPS logo" src="{{ licencesUrl }}/assets/images/HMPPS_BLK_AW.jpg" width="89" height="40">
+          {% else %}
+              <img alt="HMPPS logo" src="{{ licencesUrl }}/assets/images/HMPPS_BLK_AW.jpg" width="156" height="70">
+          {% endif %}
       </div>
   {% endblock %}
   {% block content %}

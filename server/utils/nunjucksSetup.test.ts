@@ -211,6 +211,12 @@ describe('Nunjucks Filters', () => {
       expect($('body').text()).toBe('Thursday 23 December 2021')
     })
 
+    it('should format a date and time to day of week', () => {
+      const template = '{{ testDateTime | datetimeToDay }}'
+      const $ = renderTemplate(template, { testDateTime: '23/12/2021 11:15' })
+      expect($('body').text()).toBe('Thursday')
+    })
+
     it('should format a date and time to a 12-hour time', () => {
       const template = '{{ testDateTime | datetimeTo12HourTime }}'
       const $ = renderTemplate(template, {

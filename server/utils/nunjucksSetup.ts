@@ -21,6 +21,7 @@ import {
   formatAddressTitleCase,
   formatAddressLine,
   toAddressCase,
+  jsonDtToDay,
 } from './utils'
 import { AdditionalCondition, AdditionalConditionData, Licence, FoundComCase } from '../@types/licenceApiClientTypes'
 import SimpleTime from '../routes/creatingLicences/types/time'
@@ -165,6 +166,10 @@ export function registerNunjucks(app?: express.Express): Environment {
 
   njkEnv.addFilter('datetimeToDateWithDay', (dt: string) => {
     return jsonDtToDateWithDay(dt)
+  })
+
+  njkEnv.addFilter('datetimeToDay', (dt: string) => {
+    return jsonDtToDay(dt)
   })
 
   njkEnv.addFilter('datetimeTo12HourTime', (dt: string) => {

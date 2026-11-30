@@ -39,6 +39,7 @@ import {
   assertIsHdcLicence,
   assertIsVariation,
   md5,
+  jsonDtToDay,
 } from './utils'
 import AuthRole from '../enumeration/authRole'
 import SimpleTime, { AmPm } from '../routes/creatingLicences/types/time'
@@ -270,6 +271,21 @@ test.each`
   const dateValue = jsonDtToDateWithDay(jsonDateTime)
   if (isDefined(dateValue)) {
     expect(dateValue).toEqual(dateFull)
+  } else {
+    expect(dateValue).toBeNull()
+  }
+})
+
+test.each`
+  jsonDateTime          | day
+  ${'12/12/2021 23:15'} | ${'Sunday'}
+  ${'31/01/2022 12:01'} | ${'Monday'}
+  ${'31/12/2022 12:00'} | ${'Saturday'}
+  ${'null'}             | ${'null'}
+`('convert JSON datetime to day of week', ({ jsonDateTime, day }) => {
+  const dateValue = jsonDtToDay(jsonDateTime)
+  if (isDefined(dateValue)) {
+    expect(dateValue).toEqual(day)
   } else {
     expect(dateValue).toBeNull()
   }
