@@ -1,4 +1,6 @@
 import fs from 'fs'
+import os from 'os'
+import path from 'path'
 import { Readable } from 'stream'
 import nock from 'nock'
 import HmppsRestClient from './hmppsRestClient'
@@ -16,6 +18,10 @@ describe('Hmpps Rest Client tests', () => {
     jest.resetAllMocks()
     nock.abortPendingRequests()
     nock.cleanAll()
+  })
+
+  afterAll(() => {
+    nock.restore()
   })
 
   describe('GET', () => {
@@ -395,15 +401,22 @@ describe('Hmpps Rest Client tests', () => {
   })
 
   describe('POST MULTIPART', () => {
-    const multiPartFile = {
-      path: 'test-file.txt',
-      originalname: 'test',
-      mimetype: 'application/text',
-    } as Express.Multer.File
+    let tempDir: string
+    let multiPartFile: Express.Multer.File
+
+    // One file per suite, removed only after all requests have settled, to avoid racing the upload stream
+    beforeAll(() => {
+      tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'rest-client-test-'))
+      const filePath = path.join(tempDir, 'test-file.txt')
+      fs.writeFileSync(filePath, 'a test file')
+      multiPartFile = { path: filePath, originalname: 'test', mimetype: 'application/text' } as Express.Multer.File
+    })
+
+    afterAll(() => {
+      fs.rmSync(tempDir, { recursive: true, force: true })
+    })
 
     it('Should accept a file upload', async () => {
-      await fs.writeFileSync('test-file.txt', 'a test file')
-
       nock('http://localhost:8080', {
         reqheaders: { authorization: 'Bearer token-1', header1: 'headerValue1' },
       })
@@ -415,8 +428,6 @@ describe('Hmpps Rest Client tests', () => {
         headers: { header1: 'headerValue1' },
         fileToUpload: multiPartFile,
       })
-
-      await fs.unlinkSync('test-file.txt')
 
       expect(result).toEqual({ success: true })
     })
@@ -440,8 +451,6 @@ describe('Hmpps Rest Client tests', () => {
     })
 
     it('Should throw error when endpoint not found', async () => {
-      await fs.writeFileSync('test-file.txt', 'a test file')
-
       nock('http://localhost:8080', {
         reqheaders: { authorization: 'Bearer token-1', header1: 'headerValue1' },
       })
@@ -455,8 +464,6 @@ describe('Hmpps Rest Client tests', () => {
           fileToUpload: multiPartFile,
         }),
       ).rejects.toThrow('Not Found')
-
-      await fs.unlinkSync('test-file.txt')
     })
   })
 
