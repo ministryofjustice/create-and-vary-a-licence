@@ -1,4 +1,6 @@
 import fs from 'fs'
+import http from 'http'
+import { AddressInfo } from 'net'
 import os from 'os'
 import path from 'path'
 import { Readable } from 'stream'
@@ -403,36 +405,60 @@ describe('Hmpps Rest Client tests', () => {
   describe('POST MULTIPART', () => {
     let tempDir: string
     let multiPartFile: Express.Multer.File
+    let server: http.Server
+    let uploadClient: HmppsRestClient
+    let nextResponse: { status: number; body: object }
+    let receivedRequest: { headers: http.IncomingHttpHeaders; body: string }
 
-    // One file per suite, removed only after all requests have settled, to avoid racing the upload stream
-    beforeAll(() => {
+    // A real local server is used for uploads, with nock switched off: nock intermittently broke streamed multipart requests
+    beforeAll(async () => {
+      nock.restore()
+      server = http.createServer((req, res) => {
+        const chunks: Buffer[] = []
+        req.on('data', chunk => chunks.push(chunk))
+        req.on('end', () => {
+          receivedRequest = { headers: req.headers, body: Buffer.concat(chunks).toString() }
+          res.writeHead(nextResponse.status, { 'content-type': 'application/json' })
+          res.end(JSON.stringify(nextResponse.body))
+        })
+      })
+      await new Promise<void>(resolve => {
+        server.listen(0, '127.0.0.1', resolve)
+      })
+      uploadClient = new HmppsRestClient(
+        new InMemoryTokenStore(async _username => ({ token: 'token-1', expiresIn: 1234 })),
+        'Rest Client',
+        { url: `http://127.0.0.1:${(server.address() as AddressInfo).port}` } as ApiConfig,
+      )
+
       tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'rest-client-test-'))
       const filePath = path.join(tempDir, 'test-file.txt')
       fs.writeFileSync(filePath, 'a test file')
       multiPartFile = { path: filePath, originalname: 'test', mimetype: 'application/text' } as Express.Multer.File
     })
 
-    afterAll(() => {
+    afterAll(async () => {
+      nock.activate()
+      await new Promise(resolve => {
+        server.close(resolve)
+      })
       fs.rmSync(tempDir, { recursive: true, force: true })
     })
 
-    // The body matcher makes nock read the whole upload before replying, and times(3) lets superagent's retries
-    // (1 attempt + 2 retries) hit the stub rather than the real network if the first attempt is cut short
     it('Should accept a file upload', async () => {
-      nock('http://localhost:8080', {
-        reqheaders: { authorization: 'Bearer token-1', header1: 'headerValue1' },
-      })
-        .post('/test', () => true)
-        .times(3)
-        .reply(200, { success: true })
+      nextResponse = { status: 200, body: { success: true } }
 
-      const result = await restClient.postMultiPart({
+      const result = await uploadClient.postMultiPart({
         path: '/test',
         headers: { header1: 'headerValue1' },
         fileToUpload: multiPartFile,
       })
 
       expect(result).toEqual({ success: true })
+      expect(receivedRequest.headers.authorization).toBe('Bearer token-1')
+      expect(receivedRequest.headers.header1).toBe('headerValue1')
+      expect(receivedRequest.headers['content-type']).toContain('multipart/form-data')
+      expect(receivedRequest.body).toContain('a test file')
     })
 
     it('Should throw error when no file provided', async () => {
@@ -454,15 +480,10 @@ describe('Hmpps Rest Client tests', () => {
     })
 
     it('Should throw error when endpoint not found', async () => {
-      nock('http://localhost:8080', {
-        reqheaders: { authorization: 'Bearer token-1', header1: 'headerValue1' },
-      })
-        .post('/test', () => true)
-        .times(3)
-        .reply(404, { success: false })
+      nextResponse = { status: 404, body: { success: false } }
 
       await expect(
-        restClient.postMultiPart({
+        uploadClient.postMultiPart({
           path: '/test',
           headers: { header1: 'headerValue1' },
           fileToUpload: multiPartFile,
