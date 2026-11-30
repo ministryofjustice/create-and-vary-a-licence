@@ -8,6 +8,7 @@
     "noEmit": false,
     "checkJs": true,
     "strict": false,
+    "rootDir": ".",
     "resolveJsonModule": true,
     "allowSyntheticDefaultImports": true,
     "noImplicitAny": true,
