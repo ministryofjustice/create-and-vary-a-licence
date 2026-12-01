@@ -11,7 +11,7 @@
     {% if licence.appointmentTimeType === 'SPECIFIC_DATE_TIME' %}
     <span id="appointment-time" data-qa="appointment-time">on
         <span class="bold">{{ licence.appointmentTime | datetimeToDay }}
-            <span style="white-space: nowrap">{{ licence.appointmentTime | datetimeToDate }}</span>
+            <span class="no-wrap-date">{{ licence.appointmentTime | datetimeToDate }}</span>
         at
         {{ licence.appointmentTime | datetimeTo12HourTimeCompact }}</span>
     </span>
@@ -148,10 +148,10 @@
     <div id="licence-period-content" class="licence-period-content">
         <div id="licence-period-details">
             You are on licence from <span class="bold">{{ licence.licenceStartDate | datetimeToDay }}
-            <span style="white-space: nowrap">{{ licence.licenceStartDate | datetimeToDate }}
+            <span class="no-wrap-date">{{ licence.licenceStartDate | datetimeToDate }}
             </span> until
         <span class="bold">{{ licence.licenceExpiryDate | datetimeToDay }}
-            <span style="white-space: nowrap">{{ licence.licenceExpiryDate | datetimeToDate }}</span> at 11:59pm</span>.
+            <span class="no-wrap-date">{{ licence.licenceExpiryDate | datetimeToDate }}</span> at 11:59pm</span>.
             </span>
             This is also called being on probation.
         </div>

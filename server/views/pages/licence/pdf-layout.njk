@@ -6,10 +6,11 @@
       <title>{{ pageTitle }}</title>
     </head>
   {% endblock %}
+  {% set useV2LicenceTemplate = licenceTemplateV2Enabled and licence.kind !== 'HDC' and licence.kind !== 'HDC_VARIATION' %}
   {% block bodystart %}
-    <body class="{% if watermark %}watermark {% endif %}{% if licenceTemplateV2Enabled and licence.kind !== 'HDC' and licence.kind !== 'HDC_VARIATION' %}licence-template-v2{% endif %}">
+    <body class="{% if watermark %}watermark {% endif %}{% if useV2LicenceTemplate %}licence-template-v2{% endif %}">
       <div class="moj-icon">
-          {% if licenceTemplateV2Enabled %}
+          {% if useV2LicenceTemplate %}
               <img alt="HMPPS logo" src="{{ licencesUrl }}/assets/images/HMPPS_BLK_AW.jpg" width="89" height="40">
           {% else %}
               <img alt="HMPPS logo" src="{{ licencesUrl }}/assets/images/HMPPS_BLK_AW.jpg" width="156" height="70">
