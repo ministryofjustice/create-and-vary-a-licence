@@ -1,5 +1,5 @@
-[![repo standards badge](https://img.shields.io/badge/dynamic/json?color=blue&style=flat&logo=github&label=MoJ%20Compliant&query=%24.result&url=https%3A%2F%2Foperations-engineering-reports.cloud-platform.service.justice.gov.uk%2Fapi%2Fv1%2Fcompliant_public_repositories%2Fcreate-and-vary-a-licence)](https://operations-engineering-reports.cloud-platform.service.justice.gov.uk/public-github-repositories.html#create-and-vary-a-licence 'Link to report')
-[![CircleCI](https://circleci.com/gh/ministryofjustice/create-and-vary-a-licence/tree/main.svg?style=svg)](https://circleci.com/gh/ministryofjustice/create-and-vary-a-licence)
+[![Ministry of Justice Repository Compliance Badge](https://github-community.service.justice.gov.uk/repository-standards/api/create-and-vary-a-licence/badge?style=flat)](https://github-community.service.justice.gov.uk/repository-standards/create-and-vary-a-licence)
+[![Pipeline \[test -> build -> deploy\]](https://github.com/ministryofjustice/create-and-vary-a-licence-api/actions/workflows/pipeline.yml/badge.svg?branch=main)](https://github.com/ministryofjustice/create-and-vary-a-licence-api/actions/workflows/pipeline.yml)
 [![codecov](https://codecov.io/gh/ministryofjustice/create-and-vary-a-licence/branch/main/graph/badge.svg?token=S8DS3BV91P)](https://codecov.io/gh/ministryofjustice/create-and-vary-a-licence)
 
 # Create and vary a licence

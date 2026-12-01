@@ -1,14 +1,14 @@
 {
-  "extends": "@tsconfig/node24/tsconfig.json",
+  "extends": "@tsconfig/node26/tsconfig.json",
   "compileOnSave": true,
   "compilerOptions": {
     "isolatedModules": true,
+    "rootDir": ".",
     "outDir": "./dist",
     "sourceMap": true,
     "noEmit": false,
     "checkJs": true,
     "strict": false,
-    "rootDir": ".",
     "resolveJsonModule": true,
     "allowSyntheticDefaultImports": true,
     "noImplicitAny": true,
