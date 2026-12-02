@@ -663,4 +663,33 @@ describe('Print a V2 AP licence', () => {
     expect($('#hmpps-info-cro-number').text().replace(/\s+/g, ' ').trim()).toContain('CRO number: 123456/78A')
     expect($('#hmpps-info-pnc-id').text().replace(/\s+/g, ' ').trim()).toContain('PNC ID: 12345/6789')
   })
+
+  it('preserves newlines and strips HTML from exclusion zone descriptions', () => {
+    const $ = render({
+      licence: { id: 1, forename: 'Forename', surname: 'Surname', typeCode: 'AP', version: '2.0' },
+      exclusionZoneMapData: [
+        {
+          description: '  <strong>First line</strong>\nSecond line & third  ',
+          isEvent: false,
+        },
+      ],
+    })
+
+    const description = $('#exclusion-zone-description-1 p.preserve-line-breaks')
+
+    expect(description.text()).toBe('First line\nSecond line & third')
+    expect(description.find('strong')).toHaveLength(0)
+  })
+
+  it('preserves newlines and strips HTML from restriction zone descriptions', () => {
+    const $ = render({
+      licence: { id: 1, forename: 'Forename', surname: 'Surname', typeCode: 'AP', version: '2.0' },
+      restrictionZoneMapData: [{ description: '  <strong>First line</strong>\nSecond line & third  ' }],
+    })
+
+    const description = $('#restriction-zone-description-1 p.preserve-line-breaks')
+
+    expect(description.text()).toBe('First line\nSecond line & third')
+    expect(description.find('strong')).toHaveLength(0)
+  })
 })

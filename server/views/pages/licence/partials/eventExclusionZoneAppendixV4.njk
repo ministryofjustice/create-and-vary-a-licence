@@ -13,7 +13,7 @@
             {% if data.description %}
                 <div style="page-break-before: always;"></div>
                 <p><strong>Description of the area shown in the map</strong></p>
-                <p> {{ data.description | striptags(false) | trim | escape }}  </p>
+                <p class="map-description"> {{ data.description | striptags(true) | trim | escape }}  </p>
             {% endif %}
         </div>
     {% endfor %}

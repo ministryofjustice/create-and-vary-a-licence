@@ -36,7 +36,7 @@
         {% endif %}
         <div id="exclusion-zone-description-{{ loop.index }}" class="licence-conditions">
             <p class="bold">Description of the area shown in the map on the previous page</p>
-            <p>{{ zone.description | striptags(false) | trim | escape }}</p>
+            <p class="preserve-line-breaks">{{ zone.description | striptags(true) | trim | escape }}</p>
         </div>
     {% endif %}
 {% endfor %}

@@ -11,9 +11,7 @@
             <div class="bold">{{ data.dataValue.value }}</div>
             <img alt="Exclusion zone" src="data:image/jpeg;charset-utf8;base64,{{ data.mapData }}" width="585px"
                  height="780px"/>
-            <p>
-                {{ data.description | striptags(false) | trim | escape }}
-            </p>
+            <p class="map-description"> {{ data.description | striptags(true) | trim | escape }} </p>
         </div>
     {% endfor %}
 </div>
