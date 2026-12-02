@@ -123,6 +123,11 @@ const jsonDtToDate = (dt: string): string => {
   return momentDate.isValid() ? momentDate.format('D MMMM YYYY') : null
 }
 
+const jsonDtToDay = (dt: string): string => {
+  const momentDate = moment(dt, JSON_DATE_TIME)
+  return momentDate.isValid() ? momentDate.format('dddd') : null
+}
+
 const jsonDtToDateShort = (dt: string): string => {
   const momentDate = moment(dt, JSON_DATE_TIME)
   return momentDate.isValid() ? momentDate.format(DATE_SHORT) : null
@@ -385,6 +390,7 @@ export {
   jsonToSimpleDateTime,
   stringToAddressObject,
   jsonDtToDate,
+  jsonDtToDay,
   jsonDtToDateShort,
   jsonDtToDateWithDay,
   jsonDtTo12HourTime,
