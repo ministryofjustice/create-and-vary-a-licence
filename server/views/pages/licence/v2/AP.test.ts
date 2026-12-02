@@ -644,7 +644,7 @@ describe('Print a V2 AP licence', () => {
       },
     })
     expect($('#hmpps-info').text().replace(/\s+/g, ' ').trim()).toContain(
-      'Additional information for staff This information is for people like staff in the Prison Service and Probation Service and the police.',
+      'Additional information for staff This information is for people like staff in the Prison Service, the Probation Service and the police.',
     )
     expect($('#hmpps-info-name').text().replace(/\s+/g, ' ').trim()).toContain('Forename Surname')
     expect($('#hmpps-info-date-of-birth').text().replace(/\s+/g, ' ').trim()).toContain('23 April 1966')
