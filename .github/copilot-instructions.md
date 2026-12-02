@@ -4,22 +4,22 @@
 
 **Purpose**: User interface service for creating and varying licences for people leaving prison. This is a UK Ministry of Justice HMPPS (Her Majesty's Prison & Probation Service) application.
 
-**Tech Stack**: Node.js 24, TypeScript, Express.js, Nunjucks templates, Jest, Cypress, Docker, CircleCI
+**Tech Stack**: Node.js 26, TypeScript, Express.js, Nunjucks templates, Jest, Cypress, Docker, GitHub Actions
 **Size**: ~1000+ TypeScript files across server, integration tests, and Cypress tests
 **Architecture**: MVC pattern with RESTful API clients connecting to multiple backend services
 
 ## Critical Build Information
 
 ### Prerequisites
-- **Node.js**: Version 24.x (specified in package.json engines)
-- **npm**: Version 11.x
+- **Node.js**: Version 26.x (specified in package.json engines)
+- **npm**: Version 12.x (specified in package.json engines)
 - Use `nvm install --latest-npm` to ensure correct versions
 
 ### Build Commands (ALWAYS RUN IN THIS ORDER)
 
 1. **Install dependencies**: `npm run setup` (NOT `npm install`)
    - This runs `npm ci`
-   - CircleCI uses this command
+   - The GitHub Actions pipeline uses this command
    - NEVER use `npm install` in CI or production builds
 
 2. **Build the application**: `npm run build`
@@ -39,8 +39,8 @@
 ### Test Commands
 
 **Unit Tests (Jest)**:
-- `npm run test` - Runs all Jest unit tests with coverage (maxWorkers=2)
-- `npm run test:ci` - CI version, only runs `/server/.*` tests
+- `npm run test` - Runs all Jest unit tests (maxWorkers=50%)
+- `npm run test:ci` - CI version (maxWorkers=2, with coverage), only runs `/server/.*` tests
 - Tests output to `test_results/jest/` and `test_results/unit-test-reports.html`
 - Coverage reports to `coverage/coverage-final.json`
 
@@ -89,12 +89,12 @@ Note: This test is NOT run in CI currently.
 - `server.ts` - Application entry point, initializes app insights, starts Express server
 - `logger.ts` - Bunyan logger configuration
 - `package.json` - Dependencies and npm scripts
-- `tsconfig.json` - TypeScript config extending @tsconfig/node24
+- `tsconfig.json` - TypeScript config extending @tsconfig/node26
 - `eslint.config.mjs` - ESLint configuration
 - `jest.setup.ts` - Jest setup (imports reflect-metadata)
 - `cypress.config.ts` - Cypress E2E test configuration
 - `docker-compose.yml` - Local dev containers (redis, gotenberg)
-- `docker-compose-test.yml` - Integration test containers (adds wiremock)
+- `docker-compose-test.yml` - Integration test containers (redis, wiremock, gotenberg)
 - `Dockerfile` - Multi-stage build for deployment
 
 ### Shell Scripts
@@ -115,7 +115,7 @@ Note: This test is NOT run in CI currently.
 - `@types/` - Generated TypeScript definitions from external API OpenAPI specs
 - `authentication/` - OAuth2 passport strategy
 - `config/` - Feature flags and environment-specific configuration
-- `data/` - API clients (licenceApiClient, prisonApiClient, deliusClient, etc.), Redis client
+- `data/` - API clients (licenceApiClient, prisonApiClient, deliusClient, manageUsersApiClient, etc.), Redis client
 - `enumeration/` - Enums for licence types, status codes, roles
 - `licences/` - Core licence domain logic
 - `middleware/` - Express middleware (auth, session, security, CSRF, health checks)
@@ -135,35 +135,22 @@ Note: This test is NOT run in CI currently.
 ### Deployment
 - `helm_deploy/` - Kubernetes helm charts for dev, preprod, prod, test1, test2 environments
 
-## CI/CD Pipeline (CircleCI)
+## CI/CD Pipeline (GitHub Actions)
 
-**Configuration**: `.circleci/config.yml`
+**Configuration**: `.github/workflows/pipeline.yml` (reusable workflows from `ministryofjustice/hmpps-github-actions`)
 
-**Workflow**: build-test-and-deploy
-1. `build` job:
-   - Uses node:24.11-browsers image
-   - Updates npm to v11
-   - Runs `npm run setup` (NOT npm install)
-   - Runs `npm run build`
-   - Runs `npm run lint` (after build)
-   - Persists workspace (node_modules, assets/stylesheets, build, dist)
-
-2. `unit_test` job:
-   - Runs `npm run test:ci`
-   - Uploads coverage to codecov
-   - Stores test results and reports
-
-3. `integration_test` job:
-   - Uses integration-tests executor (node + redis)
-   - Downloads wiremock.jar, runs on port 9091
-   - Runs `npm run start-feature` in background
-   - Waits 5 seconds for app to start
+**Workflow**: pipeline
+1. `node_build`: runs `npm run setup`, then builds and lints
+2. `node_unit_tests`: runs the unit tests
+3. `node_integration_tests` (`integration_tests.yml`):
+   - Starts redis (and wiremock) and runs `npm run start-feature` in the background
    - Runs `npm run int-test`
-   - Stores videos and screenshots
+4. `helm_lint`: lints the helm charts for dev, preprod and prod
+5. Docker build and deployment: deploy to dev, then preprod and prod (approval required)
 
-4. Deployment jobs: deploy_dev → deploy_preprod (approval) → deploy_prod (approval)
+Security scans (CodeQL, Snyk, Veracode, npm dependency audit) run in separate workflows.
 
-**Important**: CircleCI does NOT run the Gotenberg integration test.
+**Important**: The pipeline does NOT run the Gotenberg integration test.
 
 ## Key Dependencies & External Services
 
@@ -172,14 +159,16 @@ Note: This test is NOT run in CI currently.
 - create-and-vary-a-licence-api - Licence data API
 - prison-api - Prison data
 - prisoner-offender-search - Prisoner search
-- probation-offender-search - Probation search (via Delius)
+- create-and-vary-a-licence-and-delius - Delius (probation) data
+- manage-users-api - User details
+- token-verification-api - Token verification
 - prison-register - Prison information
 - gotenberg - HTML to PDF conversion
 
 **Frontend Libraries**:
-- govuk-frontend 5.13.0
-- @ministryofjustice/frontend 8.0.0
-- @ministryofjustice/hmpps-digital-prison-reporting-frontend 4.21.0
+- govuk-frontend 6.6.0
+- @ministryofjustice/frontend 11.1.0
+- @ministryofjustice/hmpps-digital-prison-reporting-frontend 9.14.2
 
 ## Common Gotchas & Workarounds
 
