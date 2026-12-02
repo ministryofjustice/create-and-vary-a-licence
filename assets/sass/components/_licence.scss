@@ -74,6 +74,9 @@ body.licence-template-v2 .subtitle {
 body.licence-template-v2 .no-wrap-date {
   white-space: nowrap;
 }
+body.licence-template-v2 .preserve-line-breaks {
+  white-space: pre-line;
+}
 
 body.licence-template-v2 .section-heading {
   width: 500px;
@@ -301,6 +304,10 @@ body.licence-template-v2 .hmpps-info-picture td {
   height: 100%;
   object-fit: contain;
   object-position: top left;
+}
+
+.map-description {
+  white-space: pre-line;
 }
 
 .offender {

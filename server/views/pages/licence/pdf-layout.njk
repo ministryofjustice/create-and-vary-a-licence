@@ -4,6 +4,7 @@
     <head>
       <link href="{{ licencesUrl }}/assets/stylesheets/licence-pdf.css?{{ version }}" rel="stylesheet"/>
       <title>{{ pageTitle }}</title>
+        <meta charset="utf-8">
     </head>
   {% endblock %}
   {% set useV2LicenceTemplate = licenceTemplateV2Enabled and licence.kind !== 'HDC' and licence.kind !== 'HDC_VARIATION' %}

@@ -234,4 +234,49 @@ describe('Print an AP licence', () => {
       expect($('#exclusion-v4-description-break')).toHaveLength(0)
     })
   })
+
+  describe('New line should be preserved in exclusion/restriction descriptions', () => {
+    it.each([
+      [false, 'exclusionZoneMapData', '#exclusion-zone'],
+      [false, 'eventExclusionZoneMapData', '#exclusion-zone'],
+      [true, 'exclusionZoneMapData', '#exclusion-zone'],
+      [true, 'eventExclusionZoneMapData', '#event-exclusion-zone'],
+    ])('preserves description newlines for V4=%s and %s', (isV4OrGreater, mapDataKey, selector) => {
+      const $ = render({
+        licence: { version: isV4OrGreater ? '4.1' : '1.0' },
+        isV4OrGreater,
+        [mapDataKey]: [
+          {
+            dataValue: { value: 'Test zone' },
+            description: '  <strong>First line</strong>\nSecond line & third  ',
+          },
+        ],
+      })
+
+      const description = $(`${selector} .map-description`)
+
+      expect(description).toHaveLength(1)
+      expect(description.text().trim()).toBe('First line\nSecond line & third')
+      expect(description.find('strong')).toHaveLength(0)
+    })
+
+    it('preserves newlines in restriction zone descriptions', () => {
+      const $ = render({
+        licence: { version: '4.1' },
+        isV4OrGreater: true,
+        restrictionZoneMapData: [
+          {
+            dataValue: { value: 'Test zone' },
+            description: '  <strong>First line</strong>\nSecond line & third  ',
+          },
+        ],
+      })
+
+      const description = $('#restriction-zone .map-description')
+
+      expect(description).toHaveLength(1)
+      expect(description.text().trim()).toBe('First line\nSecond line & third')
+      expect(description.find('strong')).toHaveLength(0)
+    })
+  })
 })
