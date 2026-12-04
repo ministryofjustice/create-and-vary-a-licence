@@ -279,4 +279,23 @@ describe('Print an AP licence', () => {
       expect(description.find('strong')).toHaveLength(0)
     })
   })
+
+  describe('Drug testing condition', () => {
+    it('renders the heading and condition when visible', () => {
+      const $ = render({ licence: {}, drugTestingConditionEnabled: true })
+
+      expect($('#released-to-other #drug-testing-heading').text()).toBe('Drug testing')
+      expect($('#drug-testing-heading').hasClass('bold')).toBe(true)
+      expect($('#released-to-other #drug-testing-paragraph').text().replace(/\s+/g, ' ').trim()).toBe(
+        'If asked, you must have a drug test, whether or not you have previously used drugs. You must not do anything to stop or interfere with this test.',
+      )
+    })
+
+    it.each([false, undefined])('does not render the condition when visibility is %s', drugTestingConditionEnabled => {
+      const $ = render({ licence: {}, drugTestingConditionEnabled })
+
+      expect($('#drug-testing-heading')).toHaveLength(0)
+      expect($('#drug-testing-paragraph')).toHaveLength(0)
+    })
+  })
 })

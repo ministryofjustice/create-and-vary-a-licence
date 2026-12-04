@@ -199,6 +199,7 @@ export default {
   monitoringSupplierTelephone: get('MONITORING_SUPPLIER_TELEPHONE', '0800 137 291', requiredInProduction),
   hdcEnabled: get('HDC_ENABLED', 'false', requiredInProduction) === 'true',
   finalThirdEnabled: get('FINAL_THIRD_ENABLED', 'false', requiredInProduction) === 'true',
+  drugTestingConditionEnabled: get('DRUG_TESTING_CONDITION_ENABLED', 'false', requiredInProduction) === 'true',
   technologyPortalUrl: get(
     'TECHNOLOGY_PORTAL_URL',
     'https://mojprod.service-now.com/moj_sp?id=sc_cat_item&table=sc_cat_item&sys_id=e389e8931b8bc65025dc6351f54bcb82&recordUrl=com.glideapp.servicecatalog_cat_item_view.do%3Fv%3D1&sysparm_id=e389e8931b8bc65025dc6351f54bcb82%20',

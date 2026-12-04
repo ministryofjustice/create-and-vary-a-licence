@@ -32,6 +32,7 @@ generic-service:
     HDC_URL: 'https://licences-preprod.prison.service.justice.gov.uk/'
     HDC_CREATION_ENABLED: true
     LICENCE_TEMPLATE_V2_ENABLED: false
+    DRUG_TESTING_CONDITION_ENABLED: false
 
     # HMPPS audit
     AUDIT_ENABLED: true
