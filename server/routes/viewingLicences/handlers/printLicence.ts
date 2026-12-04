@@ -153,7 +153,7 @@ export default class PrintLicenceRoutes {
     if (licenceTemplateV2Enabled && !isHdcLicence(licence)) {
       const fullName = convertToTitleCase(`${licence.forename || ''} ${licence.surname || ''}`.trim())
       return `
-      <div style="${pdfHeaderFooterStyleV2}; padding-left: 20pt; padding-right: 20pt; padding-bottom: 14pt;">
+      <div style="${pdfHeaderFooterStyleV2}; padding-left: 20pt; padding-right: 20pt; padding-bottom: 6pt;">
         <table style="width: 100%;">
           <tr>
             <td style="text-align: left; width: 70%;">${fullName} | Prison number: <span>${licence.nomsId}</span> | CRN: <span>${licence.crn}</span></td>
