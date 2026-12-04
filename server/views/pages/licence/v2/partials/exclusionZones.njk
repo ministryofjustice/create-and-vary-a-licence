@@ -11,9 +11,9 @@
             officer.</p>
     </div>
     <div class="v2-map-page">
-        <div class="v2-map-frame">
+        <div class={% if zone.description %}v2-map-frame{% else %}v2-map-frame-no-description{% endif %}>
             <img alt="Exclusion zone" src="data:image/jpeg;charset-utf8;base64,{{ zone.mapData }}"
-                 class="v2-map-image" />
+                 class={% if zone.description %}v2-map-image{% else %}v2-map-image-no-description{% endif %} />
         </div>
     </div>
 

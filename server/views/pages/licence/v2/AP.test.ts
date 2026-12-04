@@ -692,4 +692,36 @@ describe('Print a V2 AP licence', () => {
     expect(description.text()).toBe('First line\nSecond line & third')
     expect(description.find('strong')).toHaveLength(0)
   })
+
+  it('renders the appropriate map frames for restriction zones with and without a description', () => {
+    const $ = render({
+      licence: { id: 1, forename: 'Forename', surname: 'Surname', typeCode: 'AP', version: '2.0' },
+      restrictionZoneMapData: [
+        { description: 'Restriction description', mapData: 'restriction-map-1' },
+        { mapData: 'restriction-map-2' },
+      ],
+    })
+
+    const frames = $('.v2-map-page > div')
+    expect(frames).toHaveLength(2)
+    expect(frames.eq(0).attr('class')).toBe('v2-map-frame')
+    expect(frames.eq(0).find('img').attr('class')).toBe('v2-map-image')
+    expect(frames.eq(1).attr('class')).toBe('v2-map-frame-no-description')
+    expect(frames.eq(1).find('img').attr('class')).toBe('v2-map-image-no-description')
+  })
+
+  it('renders the appropriate map frames for exclusion and event exclusion zones', () => {
+    const $ = render({
+      licence: { id: 1, forename: 'Forename', surname: 'Surname', typeCode: 'AP', version: '2.0' },
+      exclusionZoneMapData: [{ description: 'Exclusion description', mapData: 'exclusion-map' }],
+      eventExclusionZoneMapData: [{ description: '', isEvent: true, mapData: 'event-map' }],
+    })
+
+    const frames = $('.v2-map-page > div')
+    expect(frames).toHaveLength(2)
+    expect(frames.eq(0).attr('class')).toBe('v2-map-frame')
+    expect(frames.eq(0).find('img').attr('class')).toBe('v2-map-image')
+    expect(frames.eq(1).attr('class')).toBe('v2-map-frame-no-description')
+    expect(frames.eq(1).find('img').attr('class')).toBe('v2-map-image-no-description')
+  })
 })
