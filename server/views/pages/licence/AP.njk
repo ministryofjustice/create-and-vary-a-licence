@@ -64,6 +64,11 @@
             or are subsequently so detained before your licence expires, your supervising officer will keep in touch with you.
             Otherwise, you must place yourself under the supervision of whichever officer is nominated for this purpose from time to time.
         </p>
+        {% if drugTestingConditionEnabled %}
+            <p class="bold" id="drug-testing-heading">Drug testing</p>
+            <p id="drug-testing-paragraph">If asked, you must have a drug test, whether or not you have previously used drugs. You must not do
+                anything to stop or interfere with this test.</p>
+        {% endif %}
     </div>
 
     {% include "pages/licence/partials/apConditions.njk" %}

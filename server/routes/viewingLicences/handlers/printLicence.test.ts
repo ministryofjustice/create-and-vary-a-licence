@@ -71,6 +71,7 @@ describe('Route - print a licence', () => {
         singleItemConditions: [],
         multipleItemConditions: [],
         isV4OrGreater: false,
+        drugTestingConditionEnabled: false,
       })
       expect(licenceService.recordAuditEvent).toHaveBeenCalled()
       expect(qrCodeService.getQrCode).not.toHaveBeenCalled()
@@ -93,6 +94,7 @@ describe('Route - print a licence', () => {
         singleItemConditions: [],
         multipleItemConditions: [],
         isV4OrGreater: false,
+        drugTestingConditionEnabled: false,
       })
       expect(licenceService.recordAuditEvent).toHaveBeenCalled()
       expect(qrCodeService.getQrCode).not.toHaveBeenCalled()
@@ -131,6 +133,7 @@ describe('Route - print a licence', () => {
           prisonTelephone: '0114 2345232334',
           monitoringSupplierTelephone,
           finalThirdEnabled: false,
+          drugTestingConditionEnabled: false,
         },
         { filename, pdfOptions: { headerHtml: null, footerHtml, ...pdfOptions } },
       )
@@ -175,6 +178,7 @@ describe('Route - print a licence', () => {
           prisonTelephone: '0114 2345232334',
           monitoringSupplierTelephone,
           finalThirdEnabled: false,
+          drugTestingConditionEnabled: false,
         },
         { filename, pdfOptions: { headerHtml: null, footerHtml, ...pdfOptions } },
       )
@@ -271,6 +275,7 @@ describe('Route - print a licence', () => {
           prisonTelephone: '0114 2345232334',
           monitoringSupplierTelephone,
           finalThirdEnabled: false,
+          drugTestingConditionEnabled: false,
         },
         { filename, pdfOptions: { headerHtml: null, footerHtml, ...pdfOptions } },
       )
@@ -500,6 +505,7 @@ describe('Route - print a licence', () => {
           prisonTelephone: '0114 2345232334',
           monitoringSupplierTelephone,
           finalThirdEnabled: false,
+          drugTestingConditionEnabled: false,
         },
         { filename, pdfOptions: { headerHtml: null, footerHtml, ...pdfOptions } },
       )
@@ -542,6 +548,7 @@ describe('Route - print a licence', () => {
           prisonTelephone: '0114 2345232334',
           monitoringSupplierTelephone,
           finalThirdEnabled: false,
+          drugTestingConditionEnabled: false,
         },
         { filename, pdfOptions: { headerHtml: null, footerHtml, ...pdfOptions } },
       )
@@ -568,6 +575,7 @@ describe('Route - print a licence', () => {
         restrictionZoneMapData: [],
         eventExclusionZoneMapData: [],
         isV4OrGreater: false,
+        drugTestingConditionEnabled: false,
       })
       expect(licenceService.recordAuditEvent).toHaveBeenCalled()
       expect(qrCodeService.getQrCode).not.toHaveBeenCalled()
@@ -607,6 +615,7 @@ describe('Route - print a licence', () => {
           prisonTelephone: '0114 2345232334',
           monitoringSupplierTelephone,
           finalThirdEnabled: false,
+          drugTestingConditionEnabled: false,
         },
         { filename, pdfOptions: { headerHtml: null, footerHtml, ...pdfOptions } },
       )
@@ -633,6 +642,7 @@ describe('Route - print a licence', () => {
         eventExclusionZoneMapData: [],
         singleItemConditions: [],
         multipleItemConditions: [],
+        drugTestingConditionEnabled: false,
         isV4OrGreater: false,
       })
       expect(licenceService.recordAuditEvent).toHaveBeenCalled()
@@ -672,6 +682,7 @@ describe('Route - print a licence', () => {
           prisonTelephone: '0114 2345232334',
           monitoringSupplierTelephone,
           isV4OrGreater: false,
+          drugTestingConditionEnabled: false,
           finalThirdEnabled: false,
         },
         { filename, pdfOptions: { headerHtml: null, footerHtml, ...pdfOptions } },
@@ -700,6 +711,7 @@ describe('Route - print a licence', () => {
         multipleItemConditions: [],
         licence: res.locals.licence,
         isV4OrGreater: false,
+        drugTestingConditionEnabled: false,
       })
       expect(licenceService.recordAuditEvent).toHaveBeenCalled()
       expect(qrCodeService.getQrCode).not.toHaveBeenCalled()
@@ -739,6 +751,7 @@ describe('Route - print a licence', () => {
           prisonTelephone: '0114 2345232334',
           monitoringSupplierTelephone,
           finalThirdEnabled: false,
+          drugTestingConditionEnabled: false,
         },
         { filename, pdfOptions: { headerHtml: null, footerHtml, ...pdfOptions } },
       )
@@ -804,6 +817,35 @@ describe('Route - print a licence', () => {
       const footerHtml = handler.getPdfFooter(licence)
 
       expect(footerHtml).toContain('John Bloggs | Prison number:')
+      config.licenceTemplateV2Enabled = false
+    })
+
+    it('returns v1 footer for HDC licences even when v2 is enabled', () => {
+      config.licenceTemplateV2Enabled = true
+      const licence = {
+        forename: 'John',
+        surname: 'Bloggs',
+        nomsId: 'A1234AA',
+        bookingNo: 'BOOKING123',
+        cro: 'CRO123',
+        pnc: 'PNC123',
+        prisonDescription: 'HMP Sheffield',
+        typeCode: 'AP',
+        kind: 'HDC',
+        id: 1,
+        version: '1.4',
+        prisonCode: 'SHF',
+        licenceVersion: '1.4',
+      } as Licence
+
+      const footerHtml = handler.getPdfFooter(licence)
+
+      expect(footerHtml).toContain('Prison No:')
+      expect(footerHtml).toContain('Booking No:')
+      expect(footerHtml).toContain('CRO No:')
+      expect(footerHtml).toContain('PNC ID:')
+      expect(footerHtml).toContain('Version No:')
+      expect(footerHtml).not.toContain('John Bloggs | Prison number:')
       config.licenceTemplateV2Enabled = false
     })
 

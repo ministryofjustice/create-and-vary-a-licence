@@ -47,6 +47,8 @@ export default class PrintLicenceRoutes {
 
     const { singleItemConditions, multipleItemConditions } = this.groupConditions(licence)
 
+    const { drugTestingConditionEnabled } = config
+
     const licenceToPrint = {
       qrCode,
       licence,
@@ -57,6 +59,7 @@ export default class PrintLicenceRoutes {
       restrictionZoneMapData,
       eventExclusionZoneMapData,
       isV4OrGreater,
+      drugTestingConditionEnabled,
     }
 
     res.render(`pages/licence/${this.getTemplateForLicence(licence)}`, licenceToPrint)
@@ -89,7 +92,7 @@ export default class PrintLicenceRoutes {
     const { monitoringSupplierTelephone } = config
 
     const { prisonTelephone } = licence
-    const { licenceTemplateV2Enabled } = config
+    const { licenceTemplateV2Enabled, drugTestingConditionEnabled } = config
 
     const licenceToPrint = {
       licencesUrl,
@@ -108,6 +111,7 @@ export default class PrintLicenceRoutes {
       monitoringSupplierTelephone,
       isV4OrGreater,
       finalThirdEnabled,
+      drugTestingConditionEnabled,
     }
 
     res.renderPDF(`pages/licence/${this.getTemplateForLicence(licence)}`, licenceToPrint, {

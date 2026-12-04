@@ -43,6 +43,7 @@ generic-service:
     AUDIT_SERVICE_NAME: "create-and-vary-a-licence"
 
     LICENCE_TEMPLATE_V2_ENABLED: true
+    DRUG_TESTING_CONDITION_ENABLED: false
 
 
   namespace_secrets:
